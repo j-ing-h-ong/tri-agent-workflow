@@ -1,0 +1,19 @@
+id: d1-01
+stage: d1
+type: draft
+profile: std
+workspace:
+  baseline: baseline/v1-snapshot
+  working_dir: drafts/r1-draft
+  mode: create
+refs:
+  baseline_doc: baseline/v1-snapshot/brief.md
+  files: [baseline/v1-snapshot/sources.md]
+goal: "另存首轮简报，仅更新结果、建议和来源，文首结论留待定稿前核对。"
+spec:
+  cases:
+    - ["S2 复测", "按当轮票数更新两行占比及建议", "对照调查记录复算", "保留 S1 引用和文首原文"]
+write_scope:
+  add: [drafts/r1-draft/brief.md]
+verify:
+  checks: ["保留四节与表格格式", "两项票数和占比符合 S2", "建议符合门槛", "S1 与 S2 可追溯"]

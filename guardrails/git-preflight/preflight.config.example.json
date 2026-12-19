@@ -1,0 +1,7 @@
+{
+  "repoRoot": ".",
+  "workspaceTmp": "../workspace_tmp",
+  "baseBranch": "main",
+  "protectedPatterns": ["AGENTS.md", "docs/baseline/**"],
+  "forbiddenPaths": [".local/", "node_modules/"]
+}

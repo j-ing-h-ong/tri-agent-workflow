@@ -1,0 +1,22 @@
+# 紧凑六字段交付报告模板（优先 <workspace_tmp>/logs/<id>/report.yaml）
+# UTF-8 编码；严禁长篇叙事，空项填 [] 或 "n/a"。
+# 外部落盘、临时回退、回读校验与单行 A2A_DONE 见核心协议 §2.2。
+
+modified_files:
+  branch_or_dir: ""    # Git 填 work_branch；非 Git 填 working_dir
+  head_or_ver: ""      # Git 填交付/受检 SHA；非 Git 填产出版本号/时间戳
+  base: ""             # 钉住的基线 SHA 或快照标识
+  clean: true          # 工作区是否干净无杂物
+  files: []            # review 任务固定为 []
+behavior_diff: []      # "<目标>: <变化摘要>"；semantic_6q=true 时逐项写 "q1: ok|fail (<证据>)" .. "q6: ..."
+test_result:
+  exit: 0              # 代码项目填命令退出码；无代码项目全通过填 0，有失败填 1
+  passed: 0            # 通过用例数或通过核查项数
+  failed: []           # 失败项及精确位置/锚点
+  extra: []            # 附加检查，如 ["git_show_check:0"] 或 ["link_check:ok", "citation_check:12/12"]
+render_or_manual:
+  status: "n/a"        # ok | fail | n/a | deferred
+  shots: []            # 截图、导出版或样张路径
+  notes: ""            # 简短备注
+risks: []              # 剩余风险或非阻塞建议（须附依据）
+blockers: []           # 非空时，A2A_DONE 状态必须为 blocked

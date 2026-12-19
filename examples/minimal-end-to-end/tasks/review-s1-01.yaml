@@ -1,0 +1,18 @@
+# 静态示例，提交号为虚构占位
+id: review-s1-01
+stage: s1-dry-run
+type: review
+profile: review
+git: {base: stage/s1-dry-run, commit: "9e4c2a1", branch: stage/s1-dry-run, mode: reuse, worktree: ""}
+refs:
+  baseline_doc: docs/baseline/cli-spec.md
+  files: [AGENTS.md, USAGE.md, cli.mjs, cli.test.mjs, logs/s1-01/report.yaml]
+goal: 修正说明后重新核对预览行为
+spec:
+  cases:
+    - ["对照受检版本、测试记录与说明", "给出六问证据", "只读核查", "矛盾即 blocked"]
+write_scope:
+  forbid: ["*"]
+verify:
+  checks: ["核对当前 HEAD 对应的 node --test cli.test.mjs 输出", "复查 USAGE.md 与 CLI 规格、实现及授权差异"]
+  semantic_6q: true

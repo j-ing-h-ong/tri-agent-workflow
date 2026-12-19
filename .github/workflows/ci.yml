@@ -1,0 +1,33 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run tests
+        run: >-
+          node --test guardrails/planner-write-guard/guard.test.mjs
+          guardrails/git-preflight/git-preflight.test.mjs
+          guardrails/doc-ssot-check/doc-ssot-check.test.mjs
+          examples/minimal-end-to-end/cli.test.mjs
+      - name: Check documentation
+        run: node guardrails/doc-ssot-check/cli.mjs --config guardrails/doc-ssot-check/doc-ssot.config.example.json --json
+      - name: Run demo
+        run: node examples/minimal-end-to-end/demo.mjs

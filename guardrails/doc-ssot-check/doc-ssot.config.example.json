@@ -1,0 +1,24 @@
+{
+  "scanDirs": [
+    "."
+  ],
+  "activeBaselineDirs": [
+    "docs/baseline"
+  ],
+  "scope": "git-tracked",
+  "allowPatterns": [
+    "<user>",
+    "your-name",
+    "\\[\\^/"
+  ],
+  "readmeGuard": {
+    "enabled": true,
+    "readmePath": "README.md",
+    "forbiddenHeadingKeywords": [
+      "当前状态"
+    ],
+    "forbiddenBodyPatterns": [
+      "通过\\s*\\d+\\s*项测试"
+    ]
+  }
+}

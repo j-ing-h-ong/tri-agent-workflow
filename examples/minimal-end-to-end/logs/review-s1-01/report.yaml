@@ -1,0 +1,18 @@
+# 静态示例，提交号为虚构占位
+modified_files:
+  branch_or_dir: stage/s1-dry-run
+  head_or_ver: "9e4c2a1"
+  base: "a1b2c3d"
+  clean: true
+  files: []
+behavior_diff:
+  - "q1: ok (docs/baseline/cli-spec.md#export-command 唯一定义命令)"
+  - "q2: ok (USAGE.md:3 简述后链接规格)"
+  - "q3: ok (USAGE.md:3 已与 cli.mjs 预览分支一致)"
+  - "q4: ok (AGENTS.md 仅授权当前阶段)"
+  - "q5: ok (AGENTS.md 明示快照仅供教学)"
+  - "q6: ok (s1-01 源码与测试、规划者收口说明均在授权范围)"
+test_result: {exit: 0, passed: 3, failed: [], extra: ["node --test cli.test.mjs @ 9e4c2a1"]}
+render_or_manual: {status: ok, shots: [], notes: "复审通过，等待创建者明确批准合入"}
+risks: []
+blockers: []

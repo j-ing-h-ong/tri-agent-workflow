@@ -1,0 +1,12 @@
+# 静态示例，提交号为虚构占位
+modified_files:
+  branch_or_dir: task/s1-01
+  head_or_ver: "7f8e9d0"
+  base: "a1b2c3d"
+  clean: true
+  files: [cli.mjs, cli.test.mjs]
+behavior_diff: ["新增只读预览，普通导出保留防覆盖检查"]
+test_result: {exit: 0, passed: 3, failed: [], extra: ["node --test cli.test.mjs"]}
+render_or_manual: {status: n/a, shots: [], notes: "待规划者同步说明并送审"}
+risks: []
+blockers: []

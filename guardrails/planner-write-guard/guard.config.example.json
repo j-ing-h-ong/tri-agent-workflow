@@ -1,0 +1,12 @@
+{
+  "repoRoot": "${PROJECT_ROOT}",
+  "workspaceTmp": "${WORKSPACE_TMP}",
+  "protectedExtensions": [".js", ".mjs", ".ts", ".py"],
+  "protectedBasenames": ["AGENTS.md"],
+  "protectedRepoDirs": [".git", "src"],
+  "protectedExternalDirs": ["worktrees"],
+  "allowedRepoPatterns": ["README.md", "docs/**/*.md"],
+  "allowedWorkspaceSubdirs": ["handoffs", "logs"],
+  "frozenCheckDirs": ["logs", "worktrees", "drafts"],
+  "allowArtifactDir": true
+}

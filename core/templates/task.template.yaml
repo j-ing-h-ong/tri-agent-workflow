@@ -1,0 +1,71 @@
+# 通用 A2A 任务单模板（<workspace_tmp>/tasks/<id>.yaml）
+# 规则：省略所有空字段、空数组与默认可推导路径；只写短谓词、路径锚点与可观测验收标准；
+# 排查与只读 review 任务禁止写入根因猜测；不重复 AGENTS.md 中的剖面默认约束。
+
+id: ""                 # 例：s1-01 | s1-01.v2
+stage: ""              # 所属阶段/里程碑
+type: ""               # 代码常见：core | ui | data | test | tooling | review
+                       # 无代码常见：draft | research | audit | format | review
+profile: "std"         # std | review（type=review 时必须为 review）
+depends_on: []         # 可选排期提示；以实际基线为准
+
+# --- 二选一：Git 项目填 git，非 Git 无代码项目填 workspace ---
+git:
+  base: "main"         # main | stage/<id>-<slug>
+  commit: ""           # 钉住的基准 SHA
+  branch: ""           # work_branch（原地 review 时填 base）
+  mode: "create"       # create | reuse
+  # worktree: 默认 <workspace_tmp>/worktrees/<id> 时省略；原地 review 显式设 ""；reuse 显式写原路径
+
+workspace:             # 非 Git 无代码项目使用
+  baseline: ""         # 钉住的基线版本/只读快照路径
+  working_dir: ""      # 默认 <workspace_tmp>/drafts/<id> 时省略；原地 review 显式设 ""；reuse 显式写原路径
+  mode: "create"       # create | reuse
+
+refs:                  # 严格按需投喂，省略空子键
+  baseline_doc: ""     # 权威基线主文档
+  sections: []         # "<doc>#<section>"
+  files: []            # 其他必读参考文件/代码/资料
+
+goal: ""               # 一句话紧凑目标（面向结果）
+
+spec:
+  before: ""           # 可选：现状/客观现象（不写根因猜测）
+  cases:               # [条件或输入, 预期结果, 校验/呈现方式, 副作用或边界]
+    - ["", "", "", ""]
+
+invariants: []         # 本任务不可破坏的特定不变量
+out_of_scope: []       # 仅写容易踩坑的明确排除项
+
+# 可选扩展块（按项目类型按需保留，不用则整块省略）
+# contract: { in: "", out: { ok: "", err: "" }, side_effect: "", schema: "" }
+# ui: { entry: "", states: [], layout: "", privacy: "", ref_img: "" }
+# editorial: { audience: "", tone: "", length_budget: "", citation_rule: "" }
+
+write_scope:           # profile=review 时可省略（隐式 forbid: ["*"]）
+  modify: []
+  add: []
+  forbid: []
+
+verify:
+  cmd: ""              # 代码项目：全量检查命令（exit==0）
+  checks: []           # 无代码项目：结构化必查项清单（如 ["术语一致", "引用可核验", "无断链"]）
+  # log_dir: 默认 <workspace_tmp>/logs/<id> 时省略
+  manual_env: ""       # 可选：人工验收环境/形式提示
+  semantic_6q: false   # 一档重检设为 true，要求在 report.behavior_diff 逐项答复 q1..q6
+# rules: {}            # 仅在偏离 profile 默认约束时覆写
+
+# ------------------------------------------------------------
+# Lite 档极简任务单示例（常规小项目按需裁剪，一次性小任务可直接免写）：
+#
+# id: "lite-01"
+# type: "core"         # 或 draft / audit / review
+# profile: "std"
+# git: { base: "main", commit: "<sha>", branch: "task/lite-01", mode: "create" }
+# refs: { files: ["README.md", "src/app.py"] }
+# goal: "新增命令行 --dry-run 参数，仅打印计划操作而不写入磁盘"
+# spec:
+#   cases:
+#     - ["传入 --dry-run", "输出待处理文件清单且不改动目标目录", "pytest 通过", "退出码 0"]
+# write_scope: { modify: ["src/app.py", "tests/test_app.py"] }
+# verify: { cmd: "pytest -q" }

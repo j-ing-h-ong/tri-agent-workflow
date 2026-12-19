@@ -1,0 +1,12 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+~$*
+
+# Local private workspace, tools, and personal research data (never push to GitHub)
+.local/
+工具/
+node_modules/
+*.log

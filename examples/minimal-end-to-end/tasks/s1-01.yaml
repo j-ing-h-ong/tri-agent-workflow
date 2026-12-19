@@ -1,0 +1,19 @@
+# 静态示例，提交号为虚构占位
+id: s1-01
+stage: s1-dry-run
+type: core
+profile: std
+git: {base: stage/s1-dry-run, commit: "a1b2c3d", branch: task/s1-01, mode: create}
+refs:
+  baseline_doc: docs/baseline/cli-spec.md
+  files: [cli.mjs, cli.test.mjs]
+goal: 为 export 新增 --dry-run 预览
+spec:
+  cases:
+    - ["预览", "按序打印候选清单", "node --test cli.test.mjs", "零写盘"]
+    - ["普通导出", "逐个原样复制", "node --test cli.test.mjs", "拒绝覆盖"]
+invariants: ["禁止覆盖已有文件"]
+write_scope:
+  modify: [cli.mjs, cli.test.mjs]
+verify:
+  cmd: node --test cli.test.mjs

@@ -1,0 +1,24 @@
+modified_files:
+  branch_or_dir: drafts/r2-fixed
+  head_or_ver: r2-fixed
+  base: baseline/v1-snapshot
+  clean: true
+  files: []
+behavior_diff:
+  - "q1: ok (baseline/v1-snapshot/sources.md:9 给出 S2 票数，第 11–12 行定义算法与门槛)"
+  - "q2: ok (drafts/r2-fixed/brief.md:5 “书面偏好率为 40%，未达到试行门槛。”与 baseline/v1-snapshot/sources.md:9 的 8/20 = 40% 一致)"
+  - "q3: ok (drafts/r2-fixed/brief.md:5 已改为 40%，与 drafts/r2-fixed/brief.md:13 “| 书面周报 | 8 | 40% |”一致)"
+  - "q4: ok (drafts/r2-fixed/brief.md:19 “建议下周保留口头例会。”仅涉及下周安排)"
+  - "q5: ok (drafts/r2-fixed/brief.md:23 “本轮依据为 S2（复测），S1（首轮）仅供对照。”明确区分来源用途)"
+  - "q6: ok (drafts/r2-fixed/brief.md:19 仅提建议，第 25 行限定解释范围，无对外承诺)"
+test_result:
+  exit: 0
+  passed: 6
+  failed: []
+  extra: ["对照 d1-01 交付记录，核实第 13–14 行合计 20 票、100%，v1 保持隔离。"]
+render_or_manual:
+  status: ok
+  shots: []
+  notes: "与 r1-draft 相比仅第 5 行变化。等待创建者验收，获批后由规划者提升定稿。"
+risks: []
+blockers: []

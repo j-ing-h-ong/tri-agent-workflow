@@ -1,0 +1,18 @@
+id: review-ok
+stage: d1
+type: review
+profile: review
+workspace:
+  baseline: baseline/v1-snapshot
+  working_dir: ""
+  mode: reuse
+refs:
+  baseline_doc: baseline/v1-snapshot/brief.md
+  files: [AGENTS.md, baseline/v1-snapshot/sources.md, tasks/d1-01.yaml, logs/d1-01/report.yaml, drafts/r1-draft/brief.md, logs/review-blocked/report.yaml, drafts/r2-fixed/brief.md]
+goal: "独立核查 r2-fixed 是否可提交创建者验收。"
+spec:
+  cases:
+    - ["对照快照、交付证据与受检稿", "复算比例并核对全文判断", "逐问注明证据，冲突附行号和原文", "原地只读，不代签定稿"]
+verify:
+  checks: ["q1 唯一数据依据", "q2 结论与来源一致", "q3 无旧判断残留", "q4 阶段边界清晰", "q5 历史资料未替代现行依据", "q6 未越权承诺"]
+  semantic_6q: true
