@@ -106,25 +106,23 @@ function scanInstall(dir,file,exit,issues) {
   return result.counts.links
 }
 
-for (const skills of [false,true]) {
-  test(skills ? 'core with three skills and root AGENTS.md' : 'core only', () => {
+const skill = '.agents/skills/tri-agent-workflow'
+for (const withCore of [false,true]) {
+  test(withCore ? 'core with single skill and root AGENTS.md' : 'standalone tri-agent-workflow', () => {
     const dir = fs.mkdtempSync(join(root,'install-'))
-    fs.cpSync(join(repo,'core'),join(dir,'core'),{recursive:true})
-    if (skills) {
-      for (const name of ['project-plan-router','a2a-task-dispatch','stage-closeout-and-ssot-gate']) {
-        const folder = join('.agents','skills',name)
-        fs.cpSync(join(repo,folder),join(dir,folder),{recursive:true})
-      }
-      fs.copyFileSync(join(dir,'core/templates/AGENTS.template.md'),join(dir,'AGENTS.md'))
+    const installed = withCore ? join(dir,skill) : dir
+    fs.cpSync(join(repo,skill),installed,{recursive:true})
+    if (withCore) {
+      fs.cpSync(join(repo,'core'),join(dir,'core'),{recursive:true})
+      fs.copyFileSync(join(installed,'templates/AGENTS.template.md'),join(dir,'AGENTS.md'))
     }
     const file = dir+'.json'
     fs.writeFileSync(file,JSON.stringify({scanDirs:['.'],baseline:false,paths:false}))
     const links = scanInstall(dir,file,0,[])
-    if (skills) {
-      fs.writeFileSync(join(dir,'probe.md'),'[broken](missing.md)')
-      const issues = [{rule:'broken-link',file:'probe.md',line:1,target:'missing.md'}]
-      assert.equal(scanInstall(dir,file,2,issues),links+1)
-    }
+    fs.writeFileSync(join(installed,'probe.md'),'[broken](missing.md)')
+    const probe = withCore ? skill+'/probe.md' : 'probe.md'
+    const issues = [{rule:'broken-link',file:probe,line:1,target:'missing.md'}]
+    assert.equal(scanInstall(dir,file,2,issues),links+1)
   })
 }
 

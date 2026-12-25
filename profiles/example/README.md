@@ -1,6 +1,6 @@
 # 自定义角色别名
 
-从[项目入口模板](../../core/templates/AGENTS.template.md)建立项目入口，把角色映射一栏换成下例。团队可替换右侧代号，任务和报告仍用协议字段。
+从[项目入口模板](../../.agents/skills/tri-agent-workflow/templates/AGENTS.template.md)建立项目入口，把“角色代号”一栏换成下例。团队可替换右侧代号，任务和报告仍用协议字段。
 
 | 协议角色 | 示例别名 | 职责 |
 | --- | --- | --- |

@@ -27,6 +27,7 @@ jobs:
           guardrails/git-preflight/git-preflight.test.mjs
           guardrails/doc-ssot-check/doc-ssot-check.test.mjs
           examples/minimal-end-to-end/cli.test.mjs
+          examples/minimal-end-to-end/demo.test.mjs
       - name: Check documentation
         run: node guardrails/doc-ssot-check/cli.mjs --config guardrails/doc-ssot-check/doc-ssot.config.example.json --json
       - name: Run demo

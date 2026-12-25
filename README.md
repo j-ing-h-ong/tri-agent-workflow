@@ -8,17 +8,31 @@
 
 纯文本 · 零依赖 · 与模型无关 · MIT
 
-[快速开始](#quick-start) · [冷启动接入](#standard-setup) · [6 条规则](./docs/rules-snippets.md) · [代码示例](./examples/minimal-end-to-end/README.md) · [无代码示例](./examples/no-code-brief/README.md) · [核心协议](./core/三方协作通用工作流.md)
+[快速开始](#quick-start) · [冷启动接入](#standard-setup) · [6 条规则](./docs/rules-snippets.md) · [代码示例](./examples/minimal-end-to-end/README.md) · [无代码示例](./examples/no-code-brief/README.md) · [协议总览](./core/三方协作通用工作流.md)
 
 [![CI](https://github.com/j-ing-h-ong/tri-agent-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/j-ing-h-ong/tri-agent-workflow/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-v0.1.0--experimental-orange)
-![protocol](https://img.shields.io/badge/protocol-v1.1-blue)
+![version](https://img.shields.io/badge/version-v0.2.0--experimental-orange)
+![protocol](https://img.shields.io/badge/protocol-v1.2-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![deps](https://img.shields.io/badge/npm%20deps-0-brightgreen)
 
 </div>
 
 ---
+
+<a id="quick-start"></a>
+
+## 🚀 快速开始
+
+**安装一次。** 将完整的 [tri-agent-workflow 目录](./.agents/skills/tri-agent-workflow/) 放入客户端的全局技能目录，或放在当前项目的 `.agents/skills/tri-agent-workflow/`。保留其中的 `SKILL.md`、`references/` 和 `templates/`。全局安装后，新项目无需再复制技能或 `core/`。
+
+**打开项目，给规划者一句话。** 把下面的目标换成你想交付的东西。
+
+> 请用 tri-agent-workflow 启动这个项目。我想做一个能预览导出结果的笔记工具，请先核对现有约定，和我确认第一阶段的范围与验收标准。
+
+规划者会只读检查现场，建议用 Lite 或 Standard。长期项目确认后按[项目入口模板](./.agents/skills/tri-agent-workflow/templates/AGENTS.template.md)生成根目录 `AGENTS.md`。已有入口先看差异，只合并你确认的内容。
+
+客户端无法自动发现技能时，使用[显式读取提示](#standard-setup)。只想试一试，可以先看[代码示例](./examples/minimal-end-to-end/README.md)或[无代码简报](./examples/no-code-brief/README.md)。
 
 ## 😩 你是不是也遇到过
 
@@ -37,16 +51,16 @@
 | 角色 | 谁 | 负责 | 不能做 |
 | --- | --- | --- | --- |
 | 🧑 **创建者** | 你 | 定范围、做验收、决定放不放行 | 不用盯每一行改动 |
-| 🧭 **规划者** | AI 会话 A | 拆任务、冻结任务单、核对交付证据 | 不直接改业务文件 |
+| 🧭 **规划者** | AI 会话 A | 拆任务、派单、核对交付证据 | 不直接改业务文件 |
 | 🔧 **执行者** | AI 会话 B | 在授权范围内隔离修改、自检、写报告 | 不越界，不自己批准合入 |
 
 ```text
-你定范围 → 规划者冻结任务单 → 执行者隔离交付 → 独立会话只读复核 → 你验收放行
+你定范围 → 规划者派单 → 执行者开工冻结任务单并隔离交付 → 规划者核验 → 你验收 → 按门禁复核 → 你批准放行
 ```
 
 两个 AI 角色**可以用同一个模型**。真正起作用的是上下文隔离和流程约束，不靠模型更贵。
 
-双窗口人工转发或独立上下文子代理决定谁来干活，这套协议决定凭什么放行；两种方式都默认推荐 A2A 参考实现（任务单、单行 `A2A_EXEC` / `A2A_DONE` 与交付报告 `report.yaml`）。
+双窗口人工转发或独立上下文子代理决定谁来干活，这套协议决定凭什么放行；两种方式都可使用 A2A 参考实现（任务单、单行 `A2A_EXEC` / `A2A_DONE` 与交付报告 `report.yaml`）。
 
 ## ✨ 核心亮点
 
@@ -55,7 +69,7 @@
 - **📨 一行交接**：A2A 参考实现把任务派发和回执各压成一行，不用反复复制大段上下文。
 - **🔍 独立只读复核**：拒绝“自己审自己”，复核会话只看不改，按验收与语义清单把关。
 - **🛡️ 零依赖可选护栏**：规划者写入检查、Git 预检与文档一致性检查，只需 Node.js 20+（Git 预检与跟踪扫描需 Git），不装任何 npm 包。
-- **🧩 开箱即用的技能**：方案路由、A2A 派单、阶段收口三件套，放进 `.agents/skills/` 就能用。
+- **🧩 一个技能入口**。从[技能索引](./.agents/skills/tri-agent-workflow/SKILL.md)按需读取启动、规划、派单、验收和收口规则。
 - **🪶 Lite / Standard 两档**：一次性小任务一句话搞定，长期迭代项目走完整闭环。
 
 ## 📨 一次交接长什么样
@@ -82,9 +96,7 @@ A2A_DONE s1-01 | ok | <workspace_tmp>/logs/s1-01/report.yaml
 
 > `ok` 只表示执行者完成了自检，合入前仍需独立复核与你的验收。
 
-<a id="quick-start"></a>
-
-## 🚀 60 秒上手
+## 按需试用
 
 | 你想要…… | 第一步 |
 | --- | --- |
@@ -92,42 +104,30 @@ A2A_DONE s1-01 | ok | <workspace_tmp>/logs/s1-01/report.yaml
 | 一次性小任务（Lite） | 直接一句话授权，例如：“只改草稿第二段，压到 100 字以内，保留所有日期，给我前后对照。” |
 | 跑一遍代码案例 | 在仓库根目录运行 `node examples/minimal-end-to-end/demo.mjs`（加 `--review` 体验独立复核），见 [笔记导出预览](./examples/minimal-end-to-end/README.md) |
 | 不写代码也想看闭环 | 阅读 [无代码示例：8 票能改掉例会吗？](./examples/no-code-brief/README.md)，对照找出口径冲突 |
-| 长期项目正式接入 | 按下方 [Standard 冷启动](#standard-setup) 复制文件并把领航提示词发给规划者 |
+| 长期项目正式接入 | 按[快速开始](#quick-start)启动，再按 [Standard 接入说明](#standard-setup) 核对共享目录 |
 | 加一层写入与文档护栏 | 参阅 [零依赖可选护栏](./guardrails/README.md) |
 
 <a id="standard-setup"></a>
 
-## 🛠️ Standard 长期项目冷启动
+## 🛠️ Standard 冷启动与纯文本接入
 
-双窗口人工转发时先让两个客户端打开同一项目。无论是双窗口、单客户端双独立会话还是原生子代理，都要先确认双方能读写项目与项目外的共享工作区（规划者写任务单，执行者写隔离成果与报告）。
+两个窗口或独立会话都要能读取同一项目、技能和基线。选一个项目外共享目录作为 `<workspace_tmp>`，确认执行者能读到规划者写的任务单，规划者也能读到执行者写的报告。原生子代理同样需要独立上下文和共享文件访问权限。
 
-最小安装保留以下相对位置，已有同名文件请先比较再合并：
-
-1. 整份复制 [core/](./core/) 到项目根目录（保留其中模板）。
-2. 在项目的 `.agents/skills/` 下复制三个完整目录：[project-plan-router](./.agents/skills/project-plan-router/)、[a2a-task-dispatch](./.agents/skills/a2a-task-dispatch/) 和 [stage-closeout-and-ssot-gate](./.agents/skills/stage-closeout-and-ssot-gate/)。
-3. 把下面的领航提示词发给规划者，让它按 [入口模板](./core/templates/AGENTS.template.md) 生成根目录唯一的 `AGENTS.md`。
-
-<details>
-<summary><b>📋 点此展开：直接复制给规划者的领航提示词</b></summary>
+**客户端不支持自动发现时**，把下面的极简领航提示发给规划者。示例使用项目内安装路径。若全局安装或直接读取本仓文本，请换成双方能访问的实际技能目录，并让执行者显式读取同一份 [SKILL.md](./.agents/skills/tri-agent-workflow/SKILL.md)。
 
 ```text
-请当我的规划者。先只读扫描项目目录、已有 AGENTS.md、core/ 和三个技能目录。
-用日常语言一次问完最多四个问题，只问还不知道的事，不要求我懂协作术语。
-了解我要交付什么、这次能改什么、怎样算做好，以及规划者和执行者都能打开哪个项目外文件夹。
-根据项目情况推荐一种做法，一次性小任务用 Lite，长期项目默认 Standard，并解释理由。
-一次性小任务只需给出可确认的一句话。长期项目先展示入口草案和已有规则的差异，
-等我确认后再按 core/templates/AGENTS.template.md 创建或合并根目录 AGENTS.md。
-保留原有约定，未经明确确认不得覆盖。请核对共享文件能否打开，人工双窗口时让我在另一窗口核对，原生子代理时确认独立上下文可访问同一目录。
-确认目标、授权和访问条件后，写好第一张任务单。人工双窗口时给我可直接转发的单行指令并告诉我发给谁，原生子代理时按客户端规则转交单行任务单。
-告诉我回来后要试什么、看到什么结果才算通过。不要替我批准合入。
+请当我的规划者，先读 .agents/skills/tri-agent-workflow/SKILL.md 和其中指向的 references/init.md。
+我想交付〈目标〉。先只读检查项目和已有约定，只问缺项，建议档位并与我确认范围和验收标准。
+长期项目请先展示入口草案或差异，获准后再创建或合并 AGENTS.md，写明实际技能位置。
+核对共享目录可读写，等我明确授权首阶段再派单，并告诉我如何转交和验收。
 ```
 
-</details>
+具体步骤见[启动与选档](./.agents/skills/tri-agent-workflow/references/init.md)。在项目内安装时，将模板里的全局挂载说明改为项目内技能路径。纯文本协作无需 Node.js 或 Git。
 
 <details>
 <summary><b>🔧 文件打不开或日志不可写时怎么办？</b></summary>
 
-任务单不可读就停工。正式日志目录不可写时，执行者回退到项目外可共享的系统临时目录，回读确认后再返回实际路径；报告不可读或归档失败就暂停放行。所有位置写入或回读均失败时返回 `A2A_DONE s1-01 | blocked | REPORT_WRITE_FAILED`，完整细则见 [核心协议](./core/三方协作通用工作流.md) §2.2。
+任务单不可读就停工。正式日志目录不可写时，执行者回退到项目外可共享的系统临时目录，回读确认后再返回实际路径；报告不可读或归档失败就暂停放行。所有位置写入或回读均失败时返回 `A2A_DONE s1-01 | blocked | REPORT_WRITE_FAILED`，完整细则见 [报告回退与防覆盖归档](./.agents/skills/tri-agent-workflow/references/edge-cases.md#报告回退与防覆盖归档)。
 
 </details>
 
@@ -145,7 +145,7 @@ A2A_DONE s1-01 | ok | <workspace_tmp>/logs/s1-01/report.yaml
 | 项目 | 当前状态 |
 | --- | --- |
 | 零依赖测试 / 文档一致性 / 代码示例 | ✅ GitHub Actions 在 Ubuntu · Windows · macOS（Node.js 20）全部通过 |
-| Antigravity 文件交接 | ✅ Windows 实测写入共享任务单、读回另一会话临时报告并防覆盖归档 |
+| Antigravity 单入口技能与文件交接 | ✅ Windows 已实测单入口技能冷启动、写入共享任务单、读回另一会话临时报告并防覆盖归档 |
 | Codex 文件交接 | ✅ 实测读取任务单及另一会话临时报告 |
 | Claude Code | ⏳ 未实测，欢迎反馈 |
 | Cursor | ⏳ 未实测，欢迎反馈 |
@@ -156,10 +156,10 @@ A2A_DONE s1-01 | ok | <workspace_tmp>/logs/s1-01/report.yaml
 
 ## 🤝 参与贡献与许可
 
-- 当前为 **实验版 v0.1.0（协议文档基准 v1.1）**，特别欢迎在 Claude Code、Cursor 或其他客户端上实测后通过 [Issue](https://github.com/j-ing-h-ong/tri-agent-workflow/issues) 反馈，一起补全兼容性表。
-- 本仓根 `AGENTS.md` 和 `docs/baseline/` 中的演进准则供维护者使用。新项目请复制 [core/templates/AGENTS.template.md](./core/templates/AGENTS.template.md)，已有入口请先比较再合并。
-- [变更记录](./CHANGELOG.md) · [贡献指南](./CONTRIBUTING.md) · [任务单与报告模板](./core/templates/) · [第三方声明](./THIRD_PARTY_NOTICES.md)
-- 原创内容采用 [MIT 许可](./LICENSE)。`.agents/skills/` 仅分发原创三件套；外部子技能仅作可选生态推荐，不随本仓分发。
+- 当前为 **实验版 v0.2.0（协议文档基准 v1.2）**，特别欢迎在 Claude Code、Cursor 或其他客户端上实测后通过 [Issue](https://github.com/j-ing-h-ong/tri-agent-workflow/issues) 反馈，一起补全兼容性表。
+- 本仓根 `AGENTS.md` 和 `docs/baseline/` 中的演进准则供维护者使用。新项目由规划者按[入口模板](./.agents/skills/tri-agent-workflow/templates/AGENTS.template.md)生成项目自己的约定。
+- [变更记录](./CHANGELOG.md) · [贡献指南](./CONTRIBUTING.md) · [任务单与报告模板](./.agents/skills/tri-agent-workflow/templates/) · [第三方声明](./THIRD_PARTY_NOTICES.md)
+- 原创内容采用 [MIT 许可](./LICENSE)。`.agents/skills/` 仅分发原创技能 `tri-agent-workflow`。外部技能可按需自行安装。
 
 ---
 

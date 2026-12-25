@@ -1,6 +1,6 @@
 # 紧凑六字段交付报告模板（优先 <workspace_tmp>/logs/<id>/report.yaml）
 # UTF-8 编码；严禁长篇叙事，空项填 [] 或 "n/a"。
-# 外部落盘、临时回退、回读校验与单行 A2A_DONE 见核心协议 §2.2。
+# 外部落盘、临时回退、回读校验与单行 A2A_DONE 见技能内 references/dispatch.md 与 references/edge-cases.md。
 
 modified_files:
   branch_or_dir: ""    # Git 填 work_branch；非 Git 填 working_dir
